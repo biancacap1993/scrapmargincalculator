@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrap Yard Reality Check - Profit Leak Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .scenario {
+            background: #fff;
+            border: 1px solid #ddd;
+            margin-bottom: 25px;
+            padding: 20px;
+        }
+        
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .scenario-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .reality-check {
+            background: #fff3cd;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: normal;
+        }
+        
+        .problem-statement {
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-left: 3px solid #dc3545;
+            font-size: 14px;
+        }
+        
+        .calculation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .calc-box {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        
+        .calc-box h4 {
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .calc-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            font-size: 14px;
+        }
+        
+        .calc-line.total {
+            border-top: 1px solid #333;
+            margin-top: 5px;
+            padding-top: 5px;
+            font-weight: bold;
+        }
+        
+        .impact-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 12px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .impact-label {
+            font-size: 14px;
+            color: #155724;
+        }
+        
+        .impact-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #155724;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .input-group input {
+            padding: 8px;
+            border: 1px solid #ced4da;
+            font-size: 14px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .total-impact {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .total-impact h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        
+        .total-impact .amount {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .total-impact .period {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .disclaimer {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 3px solid #6c757d;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .skeptic-note {
+            background: #fff;
+            border: 1px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #664d03;
+            font-style: italic;
+        }
+        
+        .red-text {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .green-text {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Scrap Yard Reality Check Calculator</h1>
+        <p class="subtitle">Let's find where you're actually losing money (hint: it's not where you think)</p>
+        
+        <div class="input-section">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>ICW You Buy Per Month (lbs)</label>
+                    <input type="number" id="wireVolume" value="2000" onchange="recalculate()">
+                </div>
+                <div class="input-group">
+                    <label>Avg Price You Pay for ICW ($/lb)</label>
+                    <input type="number" id="wirePrice" value="1.20" step="0.05" onchange="recalculate()">
+                </div>
+                <div class="input-group">
+                    <label>Ferrous Per Week (Net Tons)</label>
+                    <input type="number" id="ferrousVolume" value="40" onchange="recalculate()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario 1: The Wire Guy Problem -->
+        <div class="scenario">
+            <div class="scenario-header">
+                <span class="scenario-title">The "All Wire Is The Same" Problem</span>
+                <span class="reality-check">Happens Every Day</span>
+            </div>
+            
+            <div class="problem-statement">
+                <strong>The Setup:</strong> You've got two guys bringing ICW. Joe the electrician brings clean THHN from job sites. 
+                Bob brings mystery wire from who-knows-where. You pay both $<span id="display-wire-price">1.20</span>/lb because "that's your price."
+            </div>
+            
+            <div class="calculation-grid">
+                <div class="calc-box">
+                    <h4>What You're Doing Now</h4>
+                    <div class="calc-line">
+                        <span>Joe's wire (1000 lbs/mo):</span>
+                        <span>$<span id="joe-current">1,200</span></span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Bob's wire (1000 lbs/mo):</span>
+                        <span>$<span id="bob-current">1,200</span></span>
+                    </div>
+                    <div class="calc-line total">
+                        <span>Total cost:</span>
+                        <span>$<span id="total-current">2,400</span></span>
+                    </div>
+                </div>
+                
+                <div class="calc-box">
+                    <h4>If You Tracked Recovery %</h4>
+                    <div class="calc-line">
+                        <span>Joe (55% recovery):</span>
+                        <span>$<span id="joe-optimal">1,300</span></span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Bob (35% recovery):</span>
+                        <span>$<span id="bob-optimal">900</span></span>
+                    </div>
+                    <div class="calc-line total">
+                        <span>Total cost:</span>
+                        <span>$<span id="total-optimal">2,200</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skeptic-note">
+                💭 "But I can tell good wire from bad wire just by looking!" - Sure, but can you tell 45% recovery from 55%? That's $200/month difference.
+            </div>
+            
+            <div class="impact-box">
+                <span class="impact-label">Money left on the table:</span>
+                <span class="impact-value">$<span id="wire-monthly">200</span>/month × 12 = $<span id="wire-annual">2,400</span>/year</span>
+            </div>
+        </div>
+
+        <!-- Scenario 2: The Moisture Problem -->
+        <div class="scenario">
+            <div class="scenario-header">
+                <span class="scenario-title">The "It Rained Yesterday" Problem</span>
+                <span class="reality-check">Every Yard, Every Week</span>
+            </div>
+            
+            <div class="problem-statement">
+                <strong>The Setup:</strong> Friday afternoon, demo crew rolls in with a 40,000 lb load. 
+                It's been sitting outside since Tuesday's rain. Your scale says 40,000 lbs, but 8% of that is water and mud.
+            </div>
+            
+            <div class="calculation-grid">
+                <div class="calc-box">
+                    <h4>What You Paid For</h4>
+                    <div class="calc-line">
+                        <span>Gross weight:</span>
+                        <span>40,000 lbs</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>@ $200/ton:</span>
+                        <span>$4,000</span>
+                    </div>
+                    <div class="calc-line red-text">
+                        <span>Water weight (8%):</span>
+                        <span>3,200 lbs = $320</span>
+                    </div>
+                </div>
+                
+                <div class="calc-box">
+                    <h4>This Happens...</h4>
+                    <div class="calc-line">
+                        <span>Rainy season (6 mo/yr):</span>
+                        <span>3x/month</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Dry season (6 mo/yr):</span>
+                        <span>1x/month</span>
+                    </div>
+                    <div class="calc-line total">
+                        <span>Annual occurrences:</span>
+                        <span>24 loads</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-box">
+                <span class="impact-label">Paying for water/mud:</span>
+                <span class="impact-value">$320 × <span id="moisture-frequency">24</span> loads = $<span id="moisture-annual">7,680</span>/year</span>
+            </div>
+        </div>
+
+        <!-- Scenario 3: The Regular Who Isn't -->
+        <div class="scenario">
+            <div class="scenario-header">
+                <span class="scenario-title">The "Good Customer" Problem</span>
+                <span class="reality-check">You Know This Guy</span>
+            </div>
+            
+            <div class="problem-statement">
+                <strong>The Setup:</strong> Mike's been coming for 5 years. "Good guy, always pay him fair." 
+                But you've never actually tracked that his copper is 85% clean (not 95%), his brass has 10% contamination, 
+                and his "prepared" steel is really unprepared half the time.
+            </div>
+            
+            <div class="calculation-grid">
+                <div class="calc-box">
+                    <h4>Mike's Monthly Average</h4>
+                    <div class="calc-line">
+                        <span>Copper #2 (500 lbs):</span>
+                        <span>$1,900</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Yellow Brass (300 lbs):</span>
+                        <span>$660</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Steel (5 tons):</span>
+                        <span>$1,100</span>
+                    </div>
+                    <div class="calc-line total">
+                        <span>Total paid:</span>
+                        <span>$3,660</span>
+                    </div>
+                </div>
+                
+                <div class="calc-box">
+                    <h4>After Actual Quality Check</h4>
+                    <div class="calc-line">
+                        <span>Real recovery value:</span>
+                        <span>$3,190</span>
+                    </div>
+                    <div class="calc-line red-text">
+                        <span>Overpaying by:</span>
+                        <span>$470/month</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Fair price adjustment:</span>
+                        <span>-$0.15/lb copper</span>
+                    </div>
+                    <div class="calc-line">
+                        <span></span>
+                        <span>-$0.10/lb brass</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skeptic-note">
+                💭 "Can't nickel and dime good customers!" - You're not. You're paying fair price for actual quality. Mike probably doesn't even know his stuff is contaminated.
+            </div>
+            
+            <div class="impact-box">
+                <span class="impact-label">Overpayment to just ONE regular:</span>
+                <span class="impact-value">$470 × 12 = $5,640/year</span>
+            </div>
+        </div>
+
+        <!-- Total Impact -->
+        <div class="total-impact">
+            <h2>Your Reality Check Total</h2>
+            <div class="amount">$<span id="total-impact">15,720</span></div>
+            <div class="period">Profit leaking out every year</div>
+            <div style="margin-top: 15px; font-size: 14px; opacity: 0.9;">
+                From just THREE common situations. Not 50. Not 100. Just three.
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Note:</strong> These aren't "theoretical maximums" or "best case scenarios." 
+            These are conservative estimates based on common situations in small-to-medium yards. 
+            Your actual numbers might be higher or lower, but if you're not tracking this stuff, 
+            you honestly don't know. And that's the whole point.
+        </div>
+    </div>
+
+    <script>
+        function recalculate() {
+            // Get inputs
+            const wireVolume = parseFloat(document.getElementById('wireVolume').value) || 2000;
+            const wirePrice = parseFloat(document.getElementById('wirePrice').value) || 1.20;
+            const ferrousVolume = parseFloat(document.getElementById('ferrousVolume').value) || 40;
+            
+            // Update wire scenario
+            const halfWire = wireVolume / 2;
+            const currentWireCost = wireVolume * wirePrice;
+            const joeCurrentCost = halfWire * wirePrice;
+            const bobCurrentCost = halfWire * wirePrice;
+            
+            // Optimal pricing based on recovery
+            const joeOptimal = halfWire * (wirePrice + 0.10); // Pay more for good recovery
+            const bobOptimal = halfWire * (wirePrice - 0.30); // Pay less for poor recovery
+            const totalOptimal = joeOptimal + bobOptimal;
+            
+            const wireMonthlySavings = currentWireCost - totalOptimal;
+            const wireAnnualSavings = wireMonthlySavings * 12;
+            
+            // Update display
+            document.getElementById('display-wire-price').textContent = wirePrice.toFixed(2);
+            document.getElementById('joe-current').textContent = joeCurrentCost.toFixed(0);
+            document.getElementById('bob-current').textContent = bobCurrentCost.toFixed(0);
+            document.getElementById('total-current').textContent = currentWireCost.toFixed(0);
+            document.getElementById('joe-optimal').textContent = joeOptimal.toFixed(0);
+            document.getElementById('bob-optimal').textContent = bobOptimal.toFixed(0);
+            document.getElementById('total-optimal').textContent = totalOptimal.toFixed(0);
+            document.getElementById('wire-monthly').textContent = wireMonthlySavings.toFixed(0);
+            document.getElementById('wire-annual').textContent = wireAnnualSavings.toFixed(0);
+            
+            // Moisture calculation (scales with ferrous volume)
+            const moistureFrequency = 24; // times per year
+            const moistureLossPerLoad = (ferrousVolume * 2000 * 0.08 * 200) / 2000; // 8% of load value
+            const moistureAnnual = moistureLossPerLoad * moistureFrequency;
+            
+            document.getElementById('moisture-frequency').textContent = moistureFrequency;
+            document.getElementById('moisture-annual').textContent = moistureAnnual.toFixed(0);
+            
+            // Regular customer (scales slightly with volume)
+            const regularMonthly = 470; // Fixed for simplicity
+            const regularAnnual = regularMonthly * 12;
+            
+            // Total impact
+            const totalImpact = wireAnnualSavings + moistureAnnual + regularAnnual;
+            document.getElementById('total-impact').textContent = totalImpact.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        // Initial calculation
+        recalculate();
+    </script>
+</body>
+</html>
